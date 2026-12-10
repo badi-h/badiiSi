@@ -1,6 +1,9 @@
 package tn.esprit.autoloc.service;
 
 import tn.esprit.autoloc.DTO.VehiculeDTO;
+import tn.esprit.autoloc.DTO.VehiculeRecord;
+import tn.esprit.autoloc.DTO.VehiculeRecordRequest;
+import tn.esprit.autoloc.DTO.VehiculeRecordResume;
 import tn.esprit.autoloc.domain.CategorieVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
 
@@ -21,6 +24,9 @@ public interface IVehicule {
     Vehicule UnassignToReservation(Long idVehicule , Long idReservation);
     VehiculeDTO getVehiculeID(Long id);
     VehiculeDTO addVehicule(VehiculeDTO dto);
+    VehiculeRecord findById(Long id);
+    List<VehiculeRecordResume> findAllResumes();
+    VehiculeRecord create(VehiculeRecordRequest dto);
     List<Vehicule> getVehiculeParCategorie(CategorieVehicule categorie);
     List<Vehicule> getVehiculeParCatAndTarif(CategorieVehicule categorie , BigDecimal min , BigDecimal max);
     List<Vehicule> ListesVehiculesReserves(String Email);

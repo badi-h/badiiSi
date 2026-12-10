@@ -1,6 +1,7 @@
 package tn.esprit.autoloc.service.Impls;
 
 import jakarta.persistence.EntityNotFoundException;
+import jakarta.transaction.Transactional;
 import lombok.AllArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -10,6 +11,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import tn.esprit.autoloc.DTO.VehiculeDTO;
+import tn.esprit.autoloc.DTO.VehiculeRecordRequest;
+import tn.esprit.autoloc.DTO.VehiculeRecord;
+import tn.esprit.autoloc.DTO.VehiculeRecordRequest;
+import tn.esprit.autoloc.DTO.VehiculeRecordResume;
 import tn.esprit.autoloc.domain.*;
 import tn.esprit.autoloc.domain.Equipement;
 import tn.esprit.autoloc.domain.Reservation;
@@ -57,6 +62,29 @@ public class VehiculeServices implements IVehicule {
     @Override
     public List<Vehicule> findAll() {
         return iVehiculeRepository.findAll();
+    }
+
+    @Override
+    public VehiculeRecord findById(Long id) {
+        Vehicule vehicule = iVehiculeRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("vehicule not found"));
+        return vehiculeMapper.toRecordDto(vehicule);
+    }
+
+    @Override
+    public List<VehiculeRecordResume> findAllResumes() {
+        return vehiculeMapper.toResumeDtoList(iVehiculeRepository.findAll());
+    }
+
+    @Override
+    @Transactional
+    public VehiculeRecord create(VehiculeRecordRequest dto) {
+        Vehicule vehicule = vehiculeMapper.toEntity(dto);
+        Agence agence = iAgenceRepository.findById(dto.idAgence())
+                .orElseThrow(() -> new EntityNotFoundException("agence not found"));
+        vehicule.setAgence(agence);
+        Vehicule saved = iVehiculeRepository.save(vehicule);
+        return vehiculeMapper.toRecordDto(saved);
     }
 
     @Override
@@ -139,6 +167,4 @@ public class VehiculeServices implements IVehicule {
     public void alert() {
         log.info("alert planifiée");
     }
-
-
 }

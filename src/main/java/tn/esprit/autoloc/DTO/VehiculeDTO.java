@@ -7,6 +7,7 @@ import lombok.Getter;
 import lombok.NonNull;
 import lombok.Setter;
 import java.math.BigDecimal;
+import java.util.List;
 
 @Getter
 @Setter
@@ -19,4 +20,5 @@ public class VehiculeDTO {
     @Positive(message = "le tarif doit etre positive")
     private BigDecimal tarif;
     private String nomAgence;
+    private List<String> equipements;
 }

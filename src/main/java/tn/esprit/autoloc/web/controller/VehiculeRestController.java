@@ -5,9 +5,14 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import tn.esprit.autoloc.DTO.VehiculeDTO;
+import tn.esprit.autoloc.DTO.VehiculeRecord;
+import tn.esprit.autoloc.DTO.VehiculeRecordRequest;
+import tn.esprit.autoloc.DTO.VehiculeRecordResume;
 import tn.esprit.autoloc.domain.CategorieVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.service.IVehicule;
@@ -120,5 +125,19 @@ public class VehiculeRestController {
         return iVehicule.ListesVehiculesReserves(Email);
     }
 
+    @GetMapping("/VehiculeRecordResume")
+    public List<VehiculeRecordResume> findAll() {
+        return iVehicule.findAllResumes();
+    }
 
+    @GetMapping("/VehiculeRecord{id}")
+    public VehiculeRecord findById(@PathVariable Long id) {
+        return iVehicule.findById(id);
+    }
+
+    @PostMapping("VehiculeResponse")
+    public ResponseEntity<VehiculeRecord> create(@Valid @RequestBody VehiculeRecordRequest dto) {
+        VehiculeRecord created = iVehicule.create(dto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(created);
+    }
 }
